@@ -1,0 +1,104 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+  color: #1f2937;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+header {
+  padding: 18px 24px;
+  background: #16324f;
+  color: white;
+}
+
+.layout {
+  max-width: 1200px;
+  margin: 24px auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  padding: 0 16px;
+}
+
+.toolbar { display: flex; gap: 8px; margin-bottom: 16px; }
+.toolbar input { flex: 1; }
+
+input, textarea, select, button {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px;
+  font: inherit;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.post-card {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+}
+
+.post-card h3 { margin-top: 0; }
+.tags { color: #2563eb; }
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+aside {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  height: fit-content;
+}
+
+.post-form { display: grid; gap: 8px; }
+.post-form textarea { min-height: 90px; resize: vertical; }
+
+dialog {
+  width: min(760px, calc(100% - 32px));
+  border: none;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.close {
+  float: right;
+  background: #64748b;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.comment {
+  background: #f1f5f9;
+  border-radius: 6px;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+@media (max-width: 850px) {
+  .layout { grid-template-columns: 1fr; }
+  .toolbar { flex-direction: column; }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "lab07",
+  "version": "1.0.0",
+  "description": "Предметна область: блог-система на MongoDB.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed-posts-node.js",
+    "benchmark:mongo": "node scripts/benchmark-mongo.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongodb": "^7.10.0"
+  }
+}

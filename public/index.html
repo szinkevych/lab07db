@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Блог на MongoDB</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Блог на MongoDB</h1>
+  </header>
+
+  <main class="layout">
+    <section>
+      <form id="filters" class="toolbar">
+        <input id="search" type="search" placeholder="Повнотекстовий пошук">
+        <input id="tags" type="text" placeholder="Теги через кому">
+        <button type="submit">Застосувати</button>
+      </form>
+
+      <div id="posts" class="posts"></div>
+      <div class="pagination">
+        <button id="prev" type="button">Назад</button>
+        <span id="page"></span>
+        <button id="next" type="button">Далі</button>
+      </div>
+    </section>
+
+    <aside>
+      <h2>Новий пост</h2>
+      <form id="postForm" class="post-form">
+        <input name="title" placeholder="Назва" minlength="3" required>
+        <textarea name="content" placeholder="Текст поста (мінімум 100 символів)" minlength="100" required></textarea>
+        <textarea name="excerpt" placeholder="Короткий опис"></textarea>
+        <select name="author_id" id="authorId" required></select>
+        <select name="category_id" id="categoryId" required></select>
+        <input name="tags" placeholder="mongodb, nodejs">
+        <input name="latitude" type="number" step="0.0001" value="50.4501" placeholder="Широта">
+        <input name="longitude" type="number" step="0.0001" value="30.5238" placeholder="Довгота">
+        <button type="submit">Опублікувати</button>
+        <p id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <h2>Аналітика</h2>
+      <div id="stats"></div>
+    </aside>
+  </main>
+
+  <dialog id="postDialog">
+    <button id="closeDialog" type="button" class="close">×</button>
+    <div id="postDetails"></div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
